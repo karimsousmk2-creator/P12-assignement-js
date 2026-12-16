@@ -2,25 +2,46 @@
 //je defini les parametres
 
 const folderName = "smartphones";
+
 let products;
- let container = document.querySelector("#productsContainer");
- // je defini la fonction
+const sortSelect = document.querySelector("#sort-products");
+const radios = document.querySelectorAll('input[name="brand"]')
+
+
+
+// je defini la fonction
 fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
-  
-    //j'affiche la data en console 
+
+  //j'affiche la data en console 
   console.log(data);
   products = data.products;
-  
-   
-   container.innerHTML="" 
-//je parcours toutes les données du tableau avec les foreach et je recupere des donnees avec innerhtml
-  products.forEach(product => {
-    container.innerHTML += createProductCard(product);
-  });
+
+  // j'affiche mes produits :
+  createProductCard(products)
+  trierParPrix(products)
+  trierParMarque(products)
+  trierParBarre (products)
+
+  // je gere ma liste déroulante pour trier
+
+  // on trie : je range le tri dans un tableau
+
+  const productFilter = document.querySelector("#productsContainer")
+
+
 });
 // je cree une fonction et une template pour cree une structure reutilisable dans laquel je vais inject des données du tableau
-function createProductCard(product) {
-let template =  `
+function createProductCard(products) {
+  let container = document.querySelector("#productsContainer");
+  container.innerHTML = ""
+
+
+  //je parcours toutes les données du tableau avec les foreach et je recupere des donnees avec innerhtml
+  products.forEach(product => {
+
+
+
+    let template = `
     <article class="product-card">
       <a href="product.html?id=${product.id}" class="product-link">
         <div class="product-image">
@@ -46,8 +67,61 @@ let template =  `
     </article>
     `
 
-    //je return la template pour qu'elle s'affcihe 
-    return template;
+    container.innerHTML += template;
+  });
+
 
 }
+
+//je cree une fonction pour tirer mes produits 
+function trierParPrix(products) {
+  //j'ajt un ecouteur d'evenment 
+  sortSelect.addEventListener("change", () => {
+    const copie = [];
+
+    products.forEach(item => {
+      copie.push(item)
+
+    })
+    // je defini des conditions 
+    if (sortSelect.value === "price-ascending") copie.sort((a, b) => a.price - b.price)
+    if (sortSelect.value === "price-descending") copie.sort((a, b) => b.price - a.price)
+    if (sortSelect.value === "rating-ascending") copie.sort((a, b) => a.rating - b.rating)
+    if (sortSelect.value === "rating-descending") copie.sort((a, b) => b.rating - a.rating)
+    if (sortSelect.value === "alphabetical") copie.sort((a, b) => a.title.localeCompare(b.title))
+
+    createProductCard(copie)
+    // je retourne la copie 
+    return copie
+  });
+  }
+// je cree une fonction pour trier les produits
+  function  trierParMarque(products) {
+    //je lui demande de parcourir toutes les donnees
+      radios.forEach(radio => {
+        
+   // je met un ecouteur d'evenement pour detecter les changements 
+        radio.addEventListener ("change",()=>{
+          const copie = products.filter(item => item.brand === radio.value)
+          createProductCard(copie);
+        });
+      
+      })  
+      function trierParBarre() {
+        
+  let prix = document.getElementById("max-price");
+  prix.addEventListener("input", () => {
+    //console.log(prix.value)
+    let max = Number(prix.value);
+    let produitFiltre = products.filter((p) => p.price <= max);
+    afficheLesProduits(produitFiltre)
+  })
+}
+    }
+        // filtre par nom (pendant que le visiteur tape)
+        
+ 
+
+
+
 

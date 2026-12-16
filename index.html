@@ -14,7 +14,7 @@
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="style.css">
-  <script src="filtre.js" defer></script>
+ 
   <script src="script.js" defer></script>
 </head>
 
@@ -48,7 +48,7 @@
       </div>
 
       <section class="controls" aria-label="Filtres et recherche des produits">
-        <div class="control-group">
+        <div class="control-group" id="option">
           <label for="sort-products">Trier les produits</label>
           <select id="sort-products" name="sort">
             <option value="">Choisir un ordre</option>
@@ -62,7 +62,7 @@
 
         <fieldset class="control-group brand-filter">
           <legend>Filtrer par marque</legend>
-          <div class="brand-options flex flex-wrap">
+          <div class="brand-options flex flex-wrap" id="brand-options">
             <label><input type="radio" name="brand" value="Samsung"> Samsung</label>
             <label><input type="radio" name="brand" value="Apple"> Apple</label>
             <label><input type="radio" name="brand" value="Vivo"> Vivo</label>
